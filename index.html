@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="tr" dir="ltr">
+<head>
+  <!-- ═══════════════════════════════════════════════════════════════
+       Canım Kardeşim — Doğum Günü Sürprizi
+       Abi tarafından özenle hazırlanmıştır ❤️
+       ═══════════════════════════════════════════════════════════════ -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Canım kardeşim için özel olarak hazırlanmış doğum günü sürprizi." />
+  <meta name="theme-color" content="#090B14" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="robots" content="noindex, nofollow" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="İyi ki Doğdun Canım Kardeşim ❤️" />
+  <meta property="og:description" content="Sana özel bir sürpriz hazırladım." />
+  <meta property="og:type" content="website" />
+
+  <title>İyi ki Doğdun Canım Kardeşim ❤️</title>
+
+  <!-- Favicon — emoji cake -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎂</text></svg>" />
+
+  <!-- Google Fonts — Inter + Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet" />
+
+  <!-- GSAP & ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ════════════════════════════════════════════════════════════
+       PRELOADER
+       ════════════════════════════════════════════════════════════ -->
+  <div id="preloader" class="preloader" aria-label="Sayfa yükleniyor">
+    <div class="preloader__ring">
+      <div class="preloader__ring-inner"></div>
+    </div>
+    <p class="preloader__text">Sürpriz hazırlanıyor<span class="preloader__dots"></span></p>
+  </div>
+
+  <!-- ════════════════════════════════════════════════════════════
+       SCROLL PROGRESS BAR
+       ════════════════════════════════════════════════════════════ -->
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress__bar"></div>
+  </div>
+
+  <!-- ════════════════════════════════════════════════════════════
+       CANVAS — Yıldızlar ve Parçacıklar
+       ════════════════════════════════════════════════════════════ -->
+  <canvas id="stars-canvas" class="stars-canvas" aria-hidden="true"></canvas>
+
+  <!-- ════════════════════════════════════════════════════════════
+       MOUSE GLOW
+       ════════════════════════════════════════════════════════════ -->
+  <div id="mouse-glow" class="mouse-glow" aria-hidden="true"></div>
+
+  <!-- ════════════════════════════════════════════════════════════
+       GRAIN OVERLAY
+       ════════════════════════════════════════════════════════════ -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- ════════════════════════════════════════════════════════════
+       ARKA PLAN MÜZİĞİ
+       ════════════════════════════════════════════════════════════ -->
+  <audio id="bg-music" loop preload="auto">
+    <source src="music/bg-music.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Müzik Aç/Kapat Butonu -->
+  <button id="music-toggle" class="music-toggle" aria-label="Müziği aç/kapat" title="Müziği aç/kapat">
+    <svg class="music-toggle__icon music-toggle__icon--play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 18V5l12-2v13" />
+      <circle cx="6" cy="18" r="3" />
+      <circle cx="18" cy="16" r="3" />
+    </svg>
+    <svg class="music-toggle__icon music-toggle__icon--mute" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 18V5l12-2v13" />
+      <circle cx="6" cy="18" r="3" />
+      <circle cx="18" cy="16" r="3" />
+      <line x1="1" y1="1" x2="23" y2="23" stroke-width="2" />
+    </svg>
+  </button>
+
+  <!-- ════════════════════════════════════════════════════════════
+       SECTION 1 — HERO / AÇILIŞ
+       ════════════════════════════════════════════════════════════ -->
+  <section id="hero" class="section section--hero" aria-label="Açılış">
+    <div class="hero__content">
+      <p class="hero__quote hero__quote--first" aria-hidden="true">
+        Bazı insanlar hayatımıza geldikleri andan itibaren özel olur.
+      </p>
+      <p class="hero__quote hero__quote--second" aria-hidden="true">
+        Ve bugün o özel insanın günü.
+      </p>
+      <h1 class="hero__name" id="hero-name" aria-label="Canım Kardeşim"></h1>
+      <p class="hero__subtitle">İyi ki doğdun.</p>
+    </div>
+    <div class="hero__scroll-cta">
+      <span class="hero__arrow" aria-hidden="true">↓</span>
+      <p class="hero__cta-text">Küçük bir sürpriz seni bekliyor</p>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════════════
+       SECTION 2 — FOTOĞRAF ZAMAN TÜNELİ
+       ════════════════════════════════════════════════════════════ -->
+  <section id="timeline" class="section section--timeline" aria-label="Anılar">
+    <div class="timeline__intro">
+      <h2 class="section-title">Anılarımız</h2>
+      <p class="section-subtitle">Birlikte geçen her yıl, bir hazine.</p>
+    </div>
+    <!-- Timeline items JavaScript tarafından oluşturulacak -->
+    <div id="timeline-container" class="timeline__container"></div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════════════
+       SECTION 3 — ABİDEN MEKTUP
+       ════════════════════════════════════════════════════════════ -->
+  <section id="letter" class="section section--letter" aria-label="Mektup">
+    <div class="letter__card glass-card">
+      <h2 class="letter__heading">Canım Kardeşime...</h2>
+      <div class="letter__body">
+<p class="letter__line">
+  Beren,
+</p>
+
+<p class="letter__line">
+  Aslında böyle uzun uzun konuşan biri değilim. Duygularımı söylemek yerine çoğu zaman şakayla geçiştiririm. Ama bugün öyle olsun istemedim. Çünkü her gün doğum günü olmuyor ve bazı şeyleri söylemek için en güzel zaman bugün.
+</p>
+
+<p class="letter__line">
+  Beraber büyüdük. Aynı evde sayısız anı biriktirdik; bazen kavga ettik, bazen birbirimize küstük, bazen de en gereksiz şeylere dakikalarca güldük. Şimdi dönüp baktığımda, o anların her biri ayrı bir hatıra olmuş.
+</p>
+
+<p class="letter__line">
+  Belki bunu çok söylemiyorum ama sen benim için her zaman çok değerlisin. Hayatta ne yaşarsan yaşa, ne kadar büyürsen büyü, benim gözümde hep küçük kız kardeşim olarak kalacaksın. Bir şeye ihtiyacın olduğunda ya da sadece konuşmak istediğinde, beni her zaman yanında bulacağını bilmeni isterim.
+</p>
+
+<p class="letter__line">
+  Yeni yaşının sana sağlık, huzur, güzel insanlar ve unutamayacağın anılar getirmesini diliyorum. Umarım her sabah yüzünde bir tebessümle uyanacağın, hayallerine biraz daha yaklaşacağın bir yıl olur.
+</p>
+
+<p class="letter__line">
+  İyi ki varsın Beren İyi ki benim kardeşimsin Doğum günün kutlu olsun Seni çok seviyorum. ❤️
+</p>
+
+        <p class="letter__signature">— Abin ❤️</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════════════
+       SECTION 4 — FİNAL
+       ════════════════════════════════════════════════════════════ -->
+  <section id="finale" class="section section--finale" aria-label="Final">
+    <div class="finale__content">
+      <div class="finale__cake" aria-hidden="true">🎂</div>
+      <h2 class="finale__title">İyi ki doğdun canım kardeşim.</h2>
+      <p class="finale__promise">Her zaman yanında olacağım.</p>
+      <p class="finale__sign">— Abin ❤️</p>
+    </div>
+    <!-- Confetti Canvas -->
+    <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════════════
+       FOOTER
+       ════════════════════════════════════════════════════════════ -->
+  <footer class="footer" aria-label="Alt bilgi">
+    <p class="footer__text">Sevgiyle hazırlandı — 2026</p>
+  </footer>
+
+  <!-- Main Script -->
+  <script src="app.js" defer></script>
+</body>
+</html>
