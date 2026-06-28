@@ -51,6 +51,8 @@ function initApp() {
   initScrollProgress();
   initMusicPlayer();
   initSplitText();
+  initCustomCursor();
+  initClickExplosion();
   buildTimeline();
   initHeroAnimations();
   initTimelineAnimations();
@@ -214,6 +216,105 @@ function initStarsCanvas() {
       animationId = requestAnimationFrame(render);
     }
   });
+}
+
+/* ════════════════════════════════════════════════════════════════
+   CUSTOM CURSOR
+   Fareyi takip eden pürüzsüz imleç efekti
+   ════════════════════════════════════════════════════════════════ */
+function initCustomCursor() {
+  const cursor = document.getElementById('custom-cursor');
+  const follower = document.getElementById('custom-cursor-follower');
+  if (!cursor || !follower || window.innerWidth < 769) return;
+
+  let mouseX = window.innerWidth / 2;
+  let mouseY = window.innerHeight / 2;
+  let followerX = mouseX;
+  let followerY = mouseY;
+
+  document.addEventListener('mousemove', (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+    
+    // Asıl nokta anında fareye gitsin
+    cursor.style.transform = `translate(${mouseX}px, ${mouseY}px) translate(-50%, -50%)`;
+  });
+
+  // Halka pürüzsüz bir şekilde takip etsin (lerp)
+  function renderCursor() {
+    followerX += (mouseX - followerX) * 0.15;
+    followerY += (mouseY - followerY) * 0.15;
+
+    follower.style.transform = `translate(${followerX}px, ${followerY}px) translate(-50%, -50%)`;
+
+    requestAnimationFrame(renderCursor);
+  }
+
+  renderCursor();
+
+  // Fare tıklandığında büyüsün
+  document.addEventListener('mousedown', () => {
+    follower.style.transform = `translate(${followerX}px, ${followerY}px) translate(-50%, -50%) scale(0.8)`;
+  });
+  
+  document.addEventListener('mouseup', () => {
+    follower.style.transform = `translate(${followerX}px, ${followerY}px) translate(-50%, -50%) scale(1)`;
+  });
+}
+
+/* ════════════════════════════════════════════════════════════════
+   CLICK EXPLOSION EFEKTİ
+   Tıklanan yerde altın parçacıkların patlaması
+   ════════════════════════════════════════════════════════════════ */
+function initClickExplosion() {
+  if (window.innerWidth < 769) return; // mobilde çok kalabalık olmasın
+
+  document.addEventListener('click', (e) => {
+    // 8 adet parçacık oluştur
+    const particleCount = 8;
+    const colors = ['#C9A96E', '#F8E8C7', '#ffffff', '#8A2BE2']; // Altın, açık altın, beyaz, mor
+
+    for (let i = 0; i < particleCount; i++) {
+      createParticle(e.clientX, e.clientY, colors[Math.floor(Math.random() * colors.length)]);
+    }
+  });
+
+  function createParticle(x, y, color) {
+    const el = document.createElement('div');
+    el.classList.add('click-particle');
+    document.body.appendChild(el);
+
+    // Rastgele boyut (4px - 8px)
+    const size = Math.random() * 4 + 4;
+    el.style.width = `${size}px`;
+    el.style.height = `${size}px`;
+    el.style.backgroundColor = color;
+    el.style.boxShadow = `0 0 10px ${color}`;
+
+    // Başlangıç konumu
+    el.style.left = `${x}px`;
+    el.style.top = `${y}px`;
+
+    // Rastgele hareket (dağılım açısı ve mesafe)
+    const angle = Math.random() * Math.PI * 2;
+    const distance = Math.random() * 60 + 30; // 30px ile 90px arası dağılım
+    
+    const tx = Math.cos(angle) * distance;
+    const ty = Math.sin(angle) * distance;
+
+    // GSAP ile animasyon
+    gsap.to(el, {
+      x: tx,
+      y: ty,
+      opacity: 0,
+      scale: 0.2,
+      duration: Math.random() * 0.4 + 0.4, // 0.4 - 0.8 saniye arası
+      ease: "power2.out",
+      onComplete: () => {
+        el.remove();
+      }
+    });
+  }
 }
 
 /* ════════════════════════════════════════════════════════════════
@@ -393,7 +494,7 @@ function initSplitText() {
   const nameEl = document.getElementById('hero-name');
   if (!nameEl) return;
 
-  const text = 'Canım Kardeşim';
+  const text = 'AUUUUUUUUU';
 
   // Her karakteri ayrı bir span'a sar
   text.split('').forEach(char => {
